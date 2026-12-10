@@ -9,7 +9,7 @@ The [Bing Search scraper](https://cloro.com/bing-search-api/?utm_source=github) 
 In short, cloro's Bing Search API:
 
 - loads a new Bing results page for each request, so the results are not from a cached index;
-- returns `organicResults`, `ads` and `aioverview` in the same shapes as cloro's [Google Search scraper](https://github.com/cloro-dev/google-search-scraper), so one parser reads both engines;
+- returns `organicResults`, `ads`, `aioverview`, `relatedSearches`, `videos`, `topStories`, `localResults`, `peopleAlsoAsk`, `financeQuote`, `weather`, `sportsResults`, `knowledgeGraph`, `inlineImages`, `recipes`, `events` and `shortVideos` in the same shapes as cloro's [Google Search scraper](https://github.com/cloro-dev/google-search-scraper), so one parser reads both engines;
 - sets the Bing market from `country`, for all countries except China, South Korea and Russia;
 - returns a URL to the raw HTML of the page beside the parsed JSON, at no extra credit cost (`include.html`);
 - has an official [Python SDK](https://github.com/cloro-dev/cloro-python) and an official [Node SDK](https://github.com/cloro-dev/cloro-node);
@@ -135,7 +135,7 @@ Bing Search (`POST /v1/monitor/bing`) returns the normal results page at `bing.c
 
 ### Does it return ads, news or image results?
 
-It returns the ads, with no extra credit: text ads and the shopping cards above the results and in the side rail, in `ads`. It does not return news, image or video results. The response has the organic results and ads of each page you ask for, the AI Overview on request, and the HTML URLs. See the [ads fields](https://cloro.com/docs/api-reference/endpoint/bing/ads).
+It returns the ads, with no extra credit: text ads and the shopping cards above the results and in the side rail, in `ads`. It also returns the news block in `topStories` and the video block in `videos`, from the first page, with no extra credit. It returns the image block in `inlineImages`, with links to Bing's image view. See the [ads fields](https://cloro.com/docs/api-reference/endpoint/bing/ads) and the [endpoint reference](https://cloro.com/docs/api-reference/endpoint/monitor-bing).
 
 ### Which SDK methods call this endpoint?
 

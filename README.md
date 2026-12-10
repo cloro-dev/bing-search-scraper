@@ -1,10 +1,10 @@
 # Bing Search Scraper
 
-[![Bing Search Scraper by cloro](https://github.com/cloro-dev/bing-search-scraper/blob/main/bing-search-scraper-hero-image.png)](https://cloro.dev/bing-search-api/?utm_source=github)
+[![Bing Search Scraper by cloro](https://github.com/cloro-dev/bing-search-scraper/blob/main/bing-search-scraper-hero-image.png)](https://cloro.com/bing-search-api/?utm_source=github)
 
-[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.dev/)
+[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.com/)
 
-The [Bing Search scraper](https://cloro.dev/bing-search-api/?utm_source=github) by cloro is an API that returns the live Bing results page as parsed JSON: the organic results, the ads and, on request, the AI Overview, which is Bing's AI summary at the top of the page, with its sources.
+The [Bing Search scraper](https://cloro.com/bing-search-api/?utm_source=github) by cloro is an API that returns the live Bing results page as parsed JSON: the organic results, the ads and, on request, the AI Overview, which is Bing's AI summary at the top of the page, with its sources.
 
 In short, cloro's Bing Search API:
 
@@ -17,7 +17,7 @@ In short, cloro's Bing Search API:
 
 ## How do you scrape Bing Search?
 
-1. Get an API key at [cloro.dev](https://cloro.dev/?utm_source=github&utm_medium=readme).
+1. Get an API key at [cloro.com](https://cloro.com/?utm_source=github&utm_medium=readme).
 2. POST a query and a country to `https://api.cloro.dev/v1/monitor/bing`.
 3. Read the parsed fields from the JSON response.
 
@@ -48,7 +48,7 @@ curl -X POST https://api.cloro.dev/v1/monitor/bing \
   -d '{"query": "how to remove rust from cast iron", "country": "US", "include": {"aioverview": true}}'
 ```
 
-Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.dev/docs/api-reference/endpoint/monitor-bing).
+Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.com/docs/api-reference/endpoint/monitor-bing).
 
 ### Request parameters
 
@@ -110,11 +110,11 @@ The endpoint has no `state`, `location` or `device` parameter.
 2. **`aioverview`**: Bing's AI summary with its text, its sources and one citation pill per chip and source pair. With `{"markdown": true}` it also has `markdown`. It is present only when you set `include.aioverview` and Bing shows a summary.
 3. **`html`**: an array with one URL to each page that Bing rendered, when you set `include.html`.
 
-Full field-level schemas are in the [endpoint reference](https://cloro.dev/docs/api-reference/endpoint/monitor-bing).
+Full field-level schemas are in the [endpoint reference](https://cloro.com/docs/api-reference/endpoint/monitor-bing).
 
 ## Use cases
 
-- **Bing rank tracking** by market: Bing ranks pages differently in each country, so run the same queries per `country` on a schedule ([guide](https://cloro.dev/blog/bing-rank-tracking/)).
+- **Bing rank tracking** by market: Bing ranks pages differently in each country, so run the same queries per `country` on a schedule ([guide](https://cloro.com/blog/bing-rank-tracking/)).
 - **AI Overview monitoring on Bing**: whether Bing shows a summary for a query, and which pages it cites.
 - **Bing and Google side by side**: the same field names on both engines, on one API key.
 - **Migration from the retired Bing Search API**: a replacement for the web results part of Bing Search API v7.
@@ -123,7 +123,7 @@ Full field-level schemas are in the [endpoint reference](https://cloro.dev/docs/
 
 ### Does this replace the retired Bing Search API?
 
-It replaces the part that returned Bing web results. Microsoft retired Bing Search API v7 on August 11, 2025. cloro takes a query and a country and returns the organic results from the Bing results page. The field names are cloro's, not the v7 names, so a migration needs a small field mapping ([Bing Search API key guide](https://cloro.dev/blog/bing-search-api-key/)).
+It replaces the part that returned Bing web results. Microsoft retired Bing Search API v7 on August 11, 2025. cloro takes a query and a country and returns the organic results from the Bing results page. The field names are cloro's, not the v7 names, so a migration needs a small field mapping ([Bing Search API key guide](https://cloro.com/blog/bing-search-api-key/)).
 
 ### How is Bing Search different from Bing AI Mode?
 
@@ -131,11 +131,11 @@ Bing Search (`POST /v1/monitor/bing`) returns the normal results page at `bing.c
 
 ### What does a request cost?
 
-3 credits on the async API, the same as Google Search. Each page after the first adds 2 credits. The AI Overview adds 2 credits, and cloro charges it also when Bing shows no summary. A sync request adds 2 credits ([pricing](https://cloro.dev/docs/guides/providers#provider-list-and-base-costs)). `include.html` costs nothing.
+3 credits on the async API, the same as Google Search. Each page after the first adds 2 credits. The AI Overview adds 2 credits, and cloro charges it also when Bing shows no summary. A sync request adds 2 credits ([pricing](https://cloro.com/docs/guides/providers#provider-list-and-base-costs)). `include.html` costs nothing.
 
 ### Does it return ads, news or image results?
 
-It returns the ads, with no extra credit: text ads and the shopping cards above the results and in the side rail, in `ads`. It does not return news, image or video results. The response has the organic results and ads of each page you ask for, the AI Overview on request, and the HTML URLs. See the [ads fields](https://cloro.dev/docs/api-reference/endpoint/bing/ads).
+It returns the ads, with no extra credit: text ads and the shopping cards above the results and in the side rail, in `ads`. It does not return news, image or video results. The response has the organic results and ads of each page you ask for, the AI Overview on request, and the HTML URLs. See the [ads fields](https://cloro.com/docs/api-reference/endpoint/bing/ads).
 
 ### Which SDK methods call this endpoint?
 
@@ -143,11 +143,11 @@ In Python, `client.monitor.bing(query=..., country=..., pages=..., first=..., in
 
 ### How do I run a large query set on a schedule?
 
-Send each query as `payload` with `taskType: "BING"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.dev/docs/guides/making-requests/async)). Async tasks have no sync surcharge.
+Send each query as `payload` with `taskType: "BING"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.com/docs/guides/making-requests/async)). Async tasks have no sync surcharge.
 
 ### Do I need my own proxies, and who handles CAPTCHAs?
 
-You need no proxies, and you solve no CAPTCHAs. cloro sends each request through its own proxy in the `country` you set and retries a failed attempt automatically, up to 5 attempts ([retries](https://cloro.dev/docs/guides/error-handling#retries-and-cancellation)). Errors and failed tasks cost nothing ([billing](https://cloro.dev/docs/guides/billing)).
+You need no proxies, and you solve no CAPTCHAs. cloro sends each request through its own proxy in the `country` you set and retries a failed attempt automatically, up to 5 attempts ([retries](https://cloro.com/docs/guides/error-handling#retries-and-cancellation)). Errors and failed tasks cost nothing ([billing](https://cloro.com/docs/guides/billing)).
 
 ### Is scraping Bing results legal?
 
@@ -155,13 +155,13 @@ cloro returns publicly visible results pages. No court has ruled that scraping p
 
 ## Learn more
 
-- **Endpoint reference:** [cloro.dev/docs](https://cloro.dev/docs/api-reference/endpoint/monitor-bing)
-- **Product page:** [cloro.dev/bing-search-api](https://cloro.dev/bing-search-api/)
+- **Endpoint reference:** [cloro.com/docs](https://cloro.com/docs/api-reference/endpoint/monitor-bing)
+- **Product page:** [cloro.com/bing-search-api](https://cloro.com/bing-search-api/)
 
 ## Other cloro scrapers
 
-[AI Mode](https://cloro.dev/ai-mode/) · [AI Overview](https://cloro.dev/ai-overview/) · [Bing AI Mode](https://cloro.dev/bing-ai-mode/) · [ChatGPT](https://cloro.dev/chatgpt/) · [Gemini](https://cloro.dev/gemini/) · [Google Search](https://cloro.dev/google-search/) · [Google News](https://cloro.dev/google-news/) · [Meta AI](https://cloro.dev/meta-ai/)
+[AI Mode](https://cloro.com/ai-mode/) · [AI Overview](https://cloro.com/ai-overview/) · [Bing AI Mode](https://cloro.com/bing-ai-mode/) · [ChatGPT](https://cloro.com/chatgpt/) · [Gemini](https://cloro.com/gemini/) · [Google Search](https://cloro.com/google-search/) · [Google News](https://cloro.com/google-news/) · [Meta AI](https://cloro.com/meta-ai/)
 
 ## Contact us
 
-Questions or support: [ask the docs AI assistant](https://cloro.dev/docs/?assistant).
+Questions or support: [ask the docs AI assistant](https://cloro.com/docs/?assistant).

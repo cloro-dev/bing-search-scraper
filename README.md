@@ -131,7 +131,7 @@ Bing Search (`POST /v1/monitor/bing`) returns the normal results page at `bing.c
 
 ### What does a request cost?
 
-3 credits, the same as Google Search. A sync request and an async task cost the same. Each page after the first adds 2 credits. The AI Overview adds 2 credits, and cloro charges it also when Bing shows no summary ([pricing](https://cloro.com/docs/guides/providers#provider-list-and-base-costs)). `include.html` costs nothing.
+3 credits, the same as Google Search. Each page after the first adds 2 credits. The AI Overview adds 2 credits, and cloro charges it also when Bing shows no summary ([pricing](https://cloro.com/docs/guides/providers#provider-list-and-base-costs)). `include.html` costs nothing.
 
 ### Does it return ads, news or image results?
 

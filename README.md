@@ -131,7 +131,7 @@ Bing Search (`POST /v1/monitor/bing`) returns the normal results page at `bing.c
 
 ### What does a request cost?
 
-3 credits on the async API, the same as Google Search. Each page after the first adds 2 credits. The AI Overview adds 2 credits, and cloro charges it also when Bing shows no summary. A sync request adds 2 credits ([pricing](https://cloro.com/docs/guides/providers#provider-list-and-base-costs)). `include.html` costs nothing.
+3 credits, the same as Google Search. Each page after the first adds 2 credits. The AI Overview adds 2 credits, and cloro charges it also when Bing shows no summary ([pricing](https://cloro.com/docs/guides/providers#provider-list-and-base-costs)). `include.html` costs nothing.
 
 ### Does it return ads, news or image results?
 
@@ -143,7 +143,7 @@ In Python, `client.monitor.bing(query=..., country=..., pages=..., first=..., in
 
 ### How do I run a large query set on a schedule?
 
-Send each query as `payload` with `taskType: "BING"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.com/docs/guides/making-requests/async)). Async tasks have no sync surcharge.
+Send each query as `payload` with `taskType: "BING"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.com/docs/guides/making-requests/async)).
 
 ### Do I need my own proxies, and who handles CAPTCHAs?
 
